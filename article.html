@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article layout preview — fred.systems</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#080f12">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reading.css">
+<script defer src="motion.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to sample text</a>
+<header class="wrap mast"><a class="word" href="index.html" aria-label="fred.systems home">fred<span>.</span>systems</a><a href="index.html#notes" class="textlink">Technical notes</a></header>
+<main class="wrap" id="content">
+<article>
+<header class="titleblock">
+<p class="role mono">Layout preview · Unpublished</p>
+<h1>What happens if we <br>run it <em>twice?</em></h1>
+<p class="lead">A migration stops halfway through. Before reaching for the logs, I want to know whether it’s safe to start again.</p>
+</header>
+<div class="reading">
+<nav aria-label="Article sections"><p class="mono">In this note</p><a href="#question">The missing reply</a><a href="#state">A smaller promise</a><a href="#test">Testing the boundary</a></nav>
+<div class="prose">
+<p class="notice">This is sample text for the article template. It describes a hypothetical system.</p>
+<h2 id="question">The missing reply</h2>
+<p>Imagine a worker copying a collection of records into a new database. The database commits a batch. Just before the worker receives the acknowledgement, the connection drops.</p>
+<p>The worker sees a timeout. It would see the same timeout if the connection had dropped <em>before</em> the commit. It has one observation and two possible histories.</p>
+<figure>
+<svg data-scene="retry" viewBox="0 0 550 260" role="img" aria-label="The worker sends a batch to the database. The database commits, but the reply is lost. The worker retries with the same key." fill="none">
+<g stroke="#50716a" stroke-dasharray="4 5"><path d="M75 48V247M475 48V247"/></g>
+<g stroke="#39d8b0" stroke-width="1.8"><path d="M75 94H474L462 87M474 94 462 101M75 226H474L462 219M474 226 462 233"/><circle cx="475" cy="127" r="5" fill="#39d8b0"/></g>
+<path d="M475 160H206" stroke="#92b6b0" stroke-dasharray="5 6" stroke-width="1.6"/><path d="M187 153 201 167M187 167 201 153" stroke="#edf5f4" stroke-width="2"/>
+<g fill="#edf5f4" text-anchor="middle" font-size="21"><text x="75" y="34">Worker</text><text x="475" y="34">Database</text>
+<text x="275" y="81">Copy batch K</text><text x="416" y="134">Commit</text>
+<text x="132" y="168">Lost</text><text x="275" y="212">Retry K</text></g></svg>
+<figcaption>A lost reply leaves the worker uncertain about the result of the write.</figcaption>
+</figure>
+<h2 id="state">A smaller promise</h2>
+<p>Suppose the destination is an empty table and every source record has a stable, unique ID. Each record is immutable. The only effect of a copy is a new row.</p>
+<p>We can give the destination a unique constraint on <code>source_id</code> and let the database enforce a narrow promise. Each source record appears at most once.</p>
+<div class="snippet"><div class="mono">PostgreSQL</div>
+<pre tabindex="0" aria-label="SQL example"><code><b>INSERT INTO</b> destination
+    (source_id, payload)
+<b>VALUES</b> ($1, $2)
+<b>ON CONFLICT</b> (source_id)
+<b>DO NOTHING</b>;</code></pre></div>
+<p>This only works under the assumptions above. If a source record can change between attempts, a skipped insert may preserve an obsolete value. That calls for a different decision about versioning.</p>
+<blockquote>The useful question is which effects can happen twice, and which of those would matter.</blockquote>
+<h2 id="test">Testing the boundary</h2>
+<p>In a small test, I’d copy one batch, discard the acknowledgement and run the same batch again. Then I’d compare the complete destination with the expected records, including the payloads.</p>
+<p>Next I’d interrupt the first attempt before it commits. Both histories should leave the same rows after a successful retry. If sending an email ever becomes part of the operation, I’ll need a separate test for that effect.</p>
+</div></div></article>
+<div class="footline"><a href="index.html#notes" class="textlink">Back to notes</a><a href="#top">Back to top</a></div>
+</main></body></html>

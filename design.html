@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Design guide — fred.systems</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="design.css">
+</head>
+<body class="guide" id="top">
+<a class="skip" href="#main">Skip to design studies</a>
+<header class="wrap mast"><a class="word" href="index.html">fred<span>.</span>systems</a><a href="layouts.html" class="textlink">Compare layouts</a></header>
+<main id="main" class="wrap">
+<div class="opening-guide"><p class="role mono">Design guide</p>
+<h1>Three ways to frame<br> <em>one practice.</em></h1>
+<p class="lead">What should someone understand about Fred in the first few seconds? Each study gives a different answer.</p>
+<nav class="quick"><a href="#studies">Studies</a><a href="#identity">Identity</a><a href="#structure">Page structure</a><a href="#figures">Figures</a><a href="#patterns">Interaction</a><a href="fred-systems.zip" download>Download source (ZIP)</a></nav></div>
+<section class="chapter wrapless" id="studies">
+<div class="index mono">01 <span>Creative directions</span></div>
+<div class="study">
+<div class="sample field" aria-label="Field Notes cover study"><div>fred.systems <span>Essays &nbsp; / &nbsp; About</span></div><p>From first principles<br><i>to production.</i></p><img src="assets/rio.svg" alt=""></div>
+<div><h2>Field Notes</h2><p>A journal with a serif masthead, landscape engravings and an essay as the front door. It invites readers into Fred’s life as well as his work.</p><p><strong>Trade-off</strong> &nbsp; It depends on a substantial body of writing. At launch the strongest evidence of Fred’s practice would sit behind an empty index.</p></div>
+</div>
+<div class="study">
+<div class="sample signal" aria-label="Signal cover study"><div>fred.systems <span>Menu &nbsp; =</span></div><p>FROM FIRST<br>PRINCIPLES TO</p><img src="assets/wave.svg" alt=""><p>PRODUCTION.</p></div>
+<div><h2>Signal</h2><p>A poster with a waveform between the premise and the conclusion. It borrows the energy of a record sleeve and hints at Fred’s life in music.</p><p><strong>Trade-off</strong> &nbsp; The shape is memorable, but it explains little about the engineering. Repeating that intensity would tire readers across a long essay.</p></div>
+</div>
+<div class="study">
+<div class="sample sectionstudy" aria-label="System Section cover study"><div>fred<span>.</span>systems<small>Engineering &nbsp; Philosophy &nbsp; Notes &nbsp; About</small></div><p>From first<br>principles to<br><em>production.</em></p><img src="assets/architecture.svg" alt=""></div>
+<div><p class="role mono">Recommended</p><h2>System Section</h2><p>An architectural section reveals how the parts fit. Here the headline states the ambition and a drawing shows the distance from application to infrastructure.</p><p><strong>Trade-off</strong> &nbsp; Drawings require discipline. If a figure can’t teach a relationship, leave it out. The landscape returns only when the story turns personal.</p>
+<a class="textlink" href="index.html">Open the homepage</a></div>
+</div>
+</section>
+<section class="chapter wrapless" id="identity"><div class="index mono">02 <span>Identity</span></div>
+<div class="split"><div><div class="word signature">fred<span>.</span>systems</div><p class="mono">Inter / 625 / −0.05 em</p></div><div>
+<h2>The domain is the mark.</h2><p>Set the wordmark in lowercase with one aquamarine stop. On a headline, the same stop closes the thought. Only the browser icon shortens the name to “f.”</p>
+<p>Keep at least one lowercase letter’s height clear around the mark. Use the full wordmark at 23–32 pixels and give it a home link.</p>
+</div></div>
+<div class="palette" aria-label="Colour tokens">
+<div><i style="background:var(--ink)"></i>Canvas<code>--ink &nbsp; #080F12</code></div>
+<div><i style="background:var(--surface)"></i>Feature<code>--surface &nbsp; #0D1D1E</code></div>
+<div><i style="background:var(--line)"></i>Dividers<code>--line &nbsp; #263C3A</code></div>
+<div><i style="background:var(--muted)"></i>Metadata<code>--muted &nbsp; #89A5A1</code></div>
+<div><i style="background:var(--body)"></i>Body text<code>--body &nbsp; #AABDBC</code></div>
+<div><i style="background:var(--paper)"></i>Headlines<code>--paper &nbsp; #EDF5F4</code></div>
+<div><i style="background:var(--accent)"></i>Emphasis<code>--accent &nbsp; #39D8B0</code></div>
+<div><i style="background:var(--light)"></i>Links &amp; focus<code>--light &nbsp; #76E8D0</code></div>
+</div>
+<p class="measure">Use the darkest green for rules only. The quietest text colour still clears 4.5:1 on both backgrounds. Accent is reserved for meaning, including the active stage and the conclusion of the main statement.</p>
+<div class="types">
+<div><span class="mono">Inter 510 · 44–104 px</span><strong>Production.</strong></div>
+<div><span class="mono">Inter 510 · 37–80 px</span><h2>Chapter heading<span>.</span></h2></div>
+<div><span class="mono">Inter 400 · 17–20 px</span><p>Use a regular voice for explanations. Write in the first person and describe a decision, its consequences and the evidence behind it.</p></div>
+<div><span class="mono">DM Mono 400 · 12–14 px</span><div class="figure-title"><b>Fig. 01</b><i></i>Platform architecture</div></div>
+</div></section>
+<section class="chapter wrapless" id="structure"><div class="index mono">03 <span>Information architecture</span></div>
+<h2>Two reading speeds<span>.</span></h2>
+<p class="lead">The manifesto rewards a continuous scroll. A reader looking for one decision can jump straight to a chapter or use the contents of a note.</p>
+<dl class="depth">
+<div><dt>Homepage</dt><dd>Open with the promise. Let the lifecycle explain it and the principles challenge it. Let readers reproduce a failure and test a fix before exploring how agents work under shared checks. Keep technical notes separate from the personal introduction, interests and contact.</dd></div>
+<div><dt>Navigation</dt><dd>Five anchors cover engineering, philosophy, verification, notes and about. Contact closes the masthead. The mobile menu also surfaces agentic engineering, which sits deeper in a single column.</dd></div>
+<div><dt>Grid &amp; space</dt><dd>At 1440 px, 90 px margins frame two unequal columns. The frame grows to 1360 px. Below 921 px, navigation folds. At 760 px, the hero stacks in reading order. At 390 px, margins are 6% and the plate follows the headline.</dd></div>
+<div><dt>Technical notes</dt><dd>Use a 42 rem reading column with 1.75 line height, a sticky contents list, captioned figures and locally scrollable code. The contents list moves above the text on small screens. Add dates and bylines only to published work.</dd></div>
+</dl><div class="quick"><a href="layouts.html">Compare live layouts</a><a href="article.html">Open article preview</a></div></section>
+<section class="chapter wrapless" id="figures"><div class="index mono">04 <span>Illustration system</span></div>
+<h2>Draw the relationship<span>.</span></h2>
+<div class="plates">
+<figure><img loading="lazy" src="assets/architecture.svg" alt="Exploded architectural stack"><figcaption>Separate the planes to show dependencies. Keep a common vertical axis.</figcaption></figure>
+<figure><img loading="lazy" src="assets/trust.svg" alt="Two requests reach the same policy boundary. Only one continues to the service."><figcaption>Mark the trust boundary. A cross and a check distinguish the two decisions even without colour or motion.</figcaption></figure>
+<figure><img loading="lazy" src="assets/governance.svg" alt="Parallel work merging through verification"><figcaption>Converge independent tasks through shared verification before review.</figcaption></figure>
+</div>
+<p class="measure">Use a 760 × 640 viewBox. Project both horizontal axes at the same slope, rising 0.49 units for every 1.12 across. Fine dashed lines signal connections. White edges outline the system. Aquamarine picks out the relationship under discussion. Keep callouts as live text.</p>
+</section>
+<section class="chapter wrapless" id="patterns"><div class="index mono">05 <span>Reusable patterns</span></div>
+<h2>Interaction with purpose<span>.</span></h2>
+<dl class="depth">
+<div><dt>Figure controls</dt><dd>Use 44 px circular targets and an announced caption. Change drawings only on request. Fade the new one in over 220 ms. Leave the first drawing visible without scripts. The small circular control replays the current figure.</dd></div>
+<div><dt>Lifecycle</dt><dd>Use native disclosures in reading order. An open stage highlights its corresponding point on the diagram. A 680 ms trace connects the previous selection to the next, in either direction. A plus or minus gives a second cue alongside colour.</dd></div>
+<div><dt>Timing &amp; meaning</dt><dd>When 40% of a figure is visible, play a single sequence. Two requests reach a trust boundary. Only the authorised request continues to the service. Four agent results arrive at different times and wait for verification. In the article, a reply disappears and the worker retries. In Rio, the cable car climbs for 4.65 seconds. Keep the text still and let the reader set the pace.</dd></div>
+<div><dt>Verification</dt><dd>Compare two designs against one recorded sequence. Native radio buttons change the storage decision. Replay follows virtual time, and a live region announces the result. With reduced motion, switching designs still shows the outcome immediately.</dd></div>
+<div><dt>Focus &amp; motion</dt><dd>Use a 2 px light aquamarine outline with a 6 px offset. Hover changes take 180 ms. Respect reduced motion by disabling traces, replay controls, fades, transitions and smooth scrolling. Escape closes the mobile menu.</dd></div>
+<div><dt>Contact</dt><dd>Only confirmed destinations become links. The spaces for the other two channels remain in this study.<div class="social samplelinks"><a class="textlink" href="https://github.com/fredlahde">GitHub</a><span>LinkedIn</span><span>Email</span></div></dd></div>
+<div><dt>Implementation</dt><dd>Serve the HTML, fonts, SVGs and styles together. No analytics, cookies or external embeds are required by the design. Keep the comparison viewer and this guide outside the public navigation.<div class="quick"><a href="fred-systems.zip" download>Download source (ZIP)</a><a href="style.css">Core styles</a><a href="reading.css">Reading styles</a></div></dd></div>
+</dl></section>
+<div class="footline"><a href="index.html" class="word">fred<span>.</span>systems</a><a href="#top">Back to top</a></div>
+</main></body></html>

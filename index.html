@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fred.systems — From first principles to production.</title>
+<meta name="description" content="Fred is a systems engineer and technical lead in Oldenburg, Germany. He designs secure distributed systems, builds static analysis tools and tests failure recovery with deterministic simulation.">
+<meta name="theme-color" content="#080f12">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="motion.js"></script>
+<script defer src="site.js"></script>
+<script defer src="replay.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+<a class="word" href="#top" aria-label="fred.systems home">fred<span>.</span>systems</a>
+<nav aria-label="Main"><a href="#engineering">Engineering</a><a href="#philosophy">Philosophy</a><a href="#verification">Verification</a><a href="#notes">Notes</a><a href="#about">About</a></nav>
+<a href="#contact" class="contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="1"/><path d="m2 6 10 7L22 6"/></svg>Get in touch</a>
+<details class="mobile"><summary>Menu <i></i></summary><nav aria-label="Mobile"><a href="#engineering">Engineering</a><a href="#philosophy">Philosophy</a><a href="#verification">Verification</a><a href="#agents">Agentic engineering</a><a href="#notes">Technical notes</a><a href="#about">About</a><a href="#contact">Get in touch</a></nav></details>
+</header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="headline">
+<div class="opening"><p class="role mono">Systems Engineer &amp; Technical Lead</p>
+<h1 id="headline">From first<br>principles to<br><em>production.</em></h1>
+<p class="intro">I design, build, secure and operate complex systems. End to end.</p></div>
+<a class="explore" href="#engineering"><span class="round"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></span>Explore engineering</a>
+<figure class="atlas" aria-label="Systems illustrations">
+<div class="drawing" data-scene="architecture">
+<img width="760" height="640" fetchpriority="high" src="assets/architecture.svg" alt="An exploded view connects application, services and infrastructure with vertical data paths.">
+<div class="callouts" aria-hidden="true"><span>Application</span><span>Services</span><span>Infrastructure</span></div>
+</div>
+<figcaption><span class="figure-title" aria-live="polite" aria-atomic="true"><b>Fig. 01</b><i></i><span>Platform architecture</span></span><div class="pager" hidden>
+<button class="round" type="button" aria-label="Previous illustration"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button>
+<button class="round" type="button" aria-label="Next illustration"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button></div></figcaption>
+</figure>
+</section>
+<section class="wrap chapter" id="engineering">
+<div class="index mono">01 <span>Engineering</span></div>
+<h2>End-to-end engineering<span>.</span></h2>
+<p class="lead">A production incident can change the architecture. A test can expose a missing requirement. I work across all six stages because each one informs the others.</p>
+<div class="lifecycle">
+<div class="cycle" aria-hidden="true">
+<img src="assets/cycle.svg" alt="" width="540" height="510" loading="lazy">
+<span class="active">01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span>
+</div>
+<div class="stages">
+<details name="stage" open><summary><small>01</small> Understand</summary><p>I start with the people who will use and run the system. Which problems are worth solving? What are the constraints, and what would failure cost?</p></details>
+<details name="stage"><summary><small>02</small> Architect</summary><p>I draw the system boundaries, trace data across interfaces and model threats. I record the trade-offs so the next person can revisit the decision.</p></details>
+<details name="stage"><summary><small>03</small> Engineer</summary><p>I build the software and its infrastructure together. I set bounds on queues, inputs and retries, then check capacity before changing state. A full queue should give the caller a clear answer.</p></details>
+<details name="stage"><summary><small>04</small> Verify</summary><p>I write down what must always hold, then test it against generated inputs, crashes and lost messages. When a failure escapes, I improve the check and keep a regression case.</p></details>
+<details name="stage"><summary><small>05</small> Deliver</summary><p>I automate infrastructure and make builds reproducible. Before a rollout, I decide what to observe, when to stop and how to recover.</p></details>
+<details name="stage"><summary><small>06</small> Operate</summary><p>I use telemetry and incident response to understand the system under real load. A recurring failure becomes a test, a design change or a new requirement.</p></details>
+</div></div>
+</section>
+<section id="philosophy" class="chapter wrap">
+<div class="index mono">02 <span>Philosophy</span></div>
+<div class="split"><h2>Engineering <br>with intent<span>.</span></h2>
+<div class="principles">
+<h3>Complexity must be justified.</h3><p>Every abstraction and dependency needs to earn its place. I want to be able to explain what breaks if we remove it.</p>
+<h3>Security is an architectural property.</h3><p>Identity, isolation and trust boundaries belong in the first drawing of a system.</p>
+<h3>Design for failure.</h3><p>A full queue is an expected refusal. An unavailable dependency is an operational failure. A broken invariant is a bug. I give each a different response, right down to when a service must stop.</p>
+<h3>Correctness over confidence.</h3><p>If I can state a rule precisely, I try to turn it into a check. I also want to know what a green build still leaves to human judgment.</p>
+<h3>Ownership does not end at deployment.</h3><p>The person making an architectural decision should understand what it will mean for the person on call.</p>
+<h3>Engineering is a discipline, not a toolset.</h3><p>Tools change. Judgment takes practice. I care about how we reason, what we verify and who takes responsibility.</p>
+</div></div></section>
+<section class="wrap chapter" id="verification" aria-labelledby="checkable">
+<div class="index mono">03 <span>Verification</span></div>
+<h2 id="checkable">Checkable by construction<span>.</span></h2>
+<p class="lead">I want a failure I can hand to another engineer. With the same code and a saved seed, they can replay the simulation, see what broke and test a fix.</p>
+<div class="experiment">
+<div class="method">
+<h3>One crossing. Two laps?</h3>
+<p>Imagine a car crossing the timing line once. The counter records the lap, but its reply never arrives. The counter restarts. The timing loop sends the same event again.</p>
+<p>The lap count survives the restart. Does the counter remember which crossing it counted?</p>
+<p>Try both designs with the same sequence of events. The only difference is whether the counter saves the event ID alongside the count in one atomic write.</p>
+<dl class="guarantees">
+<div><dt>Safety</dt><dd>A crossing must never count twice.</dd></div>
+<div><dt>Liveness</dt><dd>Once faults stop, the sender must eventually get an acknowledgement.</dd></div>
+</dl>
+</div>
+<figure class="race" aria-labelledby="race-title">
+<figcaption class="figure-title" id="race-title"><b>Fig. 04</b><i></i>Deterministic simulation</figcaption>
+<div class="race-options" hidden>
+<fieldset><legend>Where should the counter keep event IDs?</legend>
+<div class="choices"><label><input type="radio" name="persistence" value="volatile" checked>In memory</label><label><input type="radio" name="persistence" value="durable">With the count</label></div>
+</fieldset>
+</div>
+<svg viewBox="0 0 510 309" fill="none" role="img" aria-labelledby="race-svg-title race-svg-desc">
+<title id="race-svg-title">A single crossing, delivered twice</title>
+<desc id="race-svg-desc">The timing loop retries event 80 after losing a reply. The counter restarts before the second delivery and acknowledges the retry.</desc>
+<defs><pattern id="time-grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".78" fill="#699b94" opacity=".34"/></pattern>
+<marker id="end-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 0 9 5 1 10" fill="none" stroke="#76e8d0" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="510" height="309" fill="url(#time-grid)"/>
+<g class="actors"><text x="85" y="29">Timing loop</text><text x="427" y="29">Lap counter</text></g>
+<path d="M85 43V301M427 43V149M427 185V301" stroke="#79918e" stroke-dasharray="3 5"/>
+<g class="event"><path class="travel" d="M85 78H427" marker-end="url(#end-tip)"/><circle cx="85" cy="78" r="4"/><text x="256" y="66">Crossing 80</text></g>
+<g class="event"><path class="travel" d="M427 127H166" stroke-dasharray="5 6"/><path class="lost" d="M144 120l14 14m-14 0 14-14"/><text x="256" y="115">Reply lost</text></g>
+<g class="event"><path class="reset" d="M85 167H152 M359 167H410 M416 158l-6 18 M429 158l-6 18 M439 167H468"/><text x="256" y="173">Counter restarts</text></g>
+<g class="event"><path class="travel" d="M85 225H427" marker-end="url(#end-tip)"/><circle cx="85" cy="225" r="4"/><text x="256" y="213">Retry 80</text></g>
+<g class="event"><path class="travel" d="M427 278H85" marker-end="url(#end-tip)"/><circle cx="427" cy="278" r="4"/><text x="256" y="266">Acknowledged</text></g>
+</svg>
+<div class="race-run" hidden><span class="mono">Timing seed 42</span><button type="button" class="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.6 7M4 4v6h6"/></svg>Replay</button></div>
+<div class="outcome" aria-live="polite" aria-atomic="true"><strong>2 laps recorded</strong><p>Keeping IDs in memory loses the first ID on restart. The retry adds a second lap. Saving the ID with the count would prevent it.</p></div>
+</figure>
+</div>
+</section>
+<section class="feature" id="agents"><div class="wrap chapter">
+<div class="index mono">04 <span>Agentic engineering</span></div>
+<h2>Scale execution.<br><em>Retain accountability.</em></h2>
+<div class="flow">
+<div><p class="lead">I spend the time I save writing code on the evidence I need to trust it.</p>
+<p>I set the architecture, then give each AI agent a bounded task and an isolated working copy. Each agent can run the same checks locally that CI runs against the merged result.</p>
+<p>When a mistake recurs, I move the rule out of the prompt and into a type, a linter or a regression test wherever I can. That gives every agent the same feedback. I review the design and any exceptions, and I take responsibility for what ships.</p></div>
+<figure><div class="branching" data-scene="agents"><img src="assets/flow.svg" alt="Architecture decisions branch into four agent tasks. Each joins the same verification process before human review. Failed checks return work to the agents." width="560" height="392" loading="lazy"></div><figcaption class="figure-title"><b>Fig. 05</b><i></i>Parallel work, shared checks</figcaption></figure>
+</div></div></section>
+<section class="wrap chapter" id="depth">
+<div class="index mono">05 <span>Technical depth</span></div>
+<h2>Across disciplines<span>.</span></h2>
+<dl class="depth">
+<div><dt>Systems architecture</dt><dd>I keep clocks, randomness and network I/O at the edges of a service. The core takes state and a command, then returns new state and a description of the work to do. That lets me replay the same decisions under simulated conditions.</dd></div>
+<div><dt>Static analysis &amp; tooling</dt><dd>I write custom Go analysers and use compile-time checks in Zig. When I add a value to an enum, I want the tools to show me every switch that now needs a decision.</dd></div>
+<div><dt>Fuzzing &amp; simulation</dt><dd>I use assertions to check invariants across generated inputs. In deterministic simulations I inject crashes, delay messages and advance a virtual clock. I save failing seeds as regression cases. A passing run tells me what held for that schedule, with those checks.</dd></div>
+<div><dt>Platforms &amp; reliability</dt><dd>I build and operate distributed systems across cloud and bare-metal infrastructure. The job includes how a team deploys a change, observes its impact and recovers when a dependency fails.</dd></div>
+<div><dt>Security &amp; trust</dt><dd>I trace who can change a system and how that authority is verified. That work spans threat modelling, applied cryptography, post-quantum security and the software supply chain.</dd></div>
+<div><dt>Technical leadership</dt><dd>I help teams decide what to automate and where to spend review time. An exception needs a reason. When a check no longer needs that exception, I want the tooling to flag it for removal.</dd></div>
+</dl></section>
+<section class="wrap chapter" id="notes">
+<div class="index mono">06 <span>Writing</span></div>
+<div class="split"><h2>Technical notes<span>.</span></h2><div class="notes"><p class="lead">A space for longer essays on architecture, cryptography and how to verify the systems we build.</p><p>No notes published yet.</p></div></div>
+</section>
+<section class="wrap chapter" id="about">
+<div class="index mono">07 <span>About</span></div>
+<div class="split"><h2>I’m Fred<span>.</span></h2><div><p class="lead">I’m a systems engineer and technical lead based in Oldenburg, Germany. For about a decade, I’ve designed distributed systems, built the infrastructure they run on and taken responsibility for their security and reliability in production.</p><p>I mentor engineers and help teams decide where to use AI agents. When someone catches a subtle mistake in review, I like to ask, “How could we make this the last time anyone has to spot it by hand?”</p></div></div>
+<div class="beyond"><h2>More than the systems I build<span>.</span></h2>
+<figure class="rio"><div class="panorama" data-scene="bay"><img width="1440" height="412" loading="lazy" src="assets/rio.svg" alt="A line drawing of Rio de Janeiro with Sugarloaf Mountain and the cable car above Guanabara Bay.">
+<svg viewBox="0 0 1440 412" aria-hidden="true" fill="none" stroke="#bce1d7" stroke-width="1.6">
+<g class="cabin"><path d="M527 130V144M527 140 511 145H543Z"/><rect x="512" y="145" width="30" height="14" rx="4" fill="#0c2420"/><path d="M517 145V159M523 145V159M530 145V159M536 145V159"/></g></svg></div><figcaption class="mono">Rio de Janeiro &nbsp; / &nbsp; Brazil</figcaption></figure>
+<div class="interests">
+<div><h3>Motorsport</h3><p>Endurance racing, GT cars and always Porsche. My favourite stretch of tarmac is the Nürburgring Nordschleife. It’s usually where I end up in the sim, too.</p></div>
+<div><h3>Music</h3><p>Metalcore, alternative, electronic music and hip-hop. Twenty One Pilots, Currents and Fred again.. are regulars. Sometimes I open Ableton Live and make something of my own.</p></div>
+<div><h3>Aviation</h3><p>Helicopters fascinate me. I can spend hours watching how a search and rescue crew works together over open water.</p></div>
+<div><h3>Exploration</h3><p>My favourite way to get to know a city is on foot, with time to look at the buildings and stop for food. Vienna and Rio de Janeiro mean a lot to me.</p></div>
+</div></div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<p class="role mono">Get in touch</p><h2>I don’t just write software.<br><em>I engineer systems.</em></h2>
+<div class="social"><a class="textlink" href="https://github.com/fredlahde">GitHub</a><!-- Add public email and LinkedIn links here once supplied. --></div>
+<div class="footline"><a href="#top" class="word">fred<span>.</span>systems</a><a href="#top">Back to top</a></div>
+</div></footer>
+</body></html>

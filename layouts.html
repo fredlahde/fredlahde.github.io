@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Responsive studies — fred.systems</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="design.css">
+</head>
+<body class="layouts"><header class="mast wrap"><a class="word" href="index.html">fred<span>.</span>systems</a><a class="textlink" href="design.html">Design guide</a></header>
+<main class="wrap">
+<div class="switches"><button type="button" aria-pressed="true" data-page="index.html">Homepage</button><button type="button" aria-pressed="false" data-page="article.html">Article</button></div>
+<div class="compare">
+<div><p class="mono">Desktop / 1440 px</p><div class="screen"><iframe width="1440" height="1000" title="Desktop layout" src="index.html"></iframe></div></div>
+<div><p class="mono">Mobile / 390 px</p><div class="screen"><iframe width="390" height="844" title="Mobile layout" src="index.html"></iframe></div></div>
+</div></main>
+<script>
+const frames = document.querySelectorAll('iframe');
+for (const frame of frames) {
+  function resize(){
+    const scale=frame.parentElement.clientWidth / parseInt(frame.width);
+    frame.style.transform='scale('+scale+')';
+    frame.parentElement.style.height=scale * parseInt(frame.height)+'px';
+  }
+  new ResizeObserver(resize).observe(frame.parentElement);
+  resize();
+}
+for (const btn of document.querySelectorAll('button')) {
+  btn.onclick=()=>{
+    for(const choice of document.querySelectorAll('button')) choice.setAttribute('aria-pressed',String(btn===choice));
+    for (const frame of frames) frame.src=btn.dataset.page;
+  };
+}
+</script></body></html>

@@ -1,0 +1,22 @@
+<svg viewBox="0 0 560 392" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+ <pattern id="dot" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".7" fill="#709693"/></pattern>
+ <pattern id="bar" width="5" height="10" patternUnits="userSpaceOnUse"><path d="M1 0v10" stroke="#39d8b0" stroke-width="1"/></pattern>
+ <g id="agent" stroke="#c5e1dc" stroke-width="1.25" fill="#0d1d1e"><path d="M-26 0 0-13 26 0V29L0 42-26 29Z"/><path d="M-26 0 0 13 26 0M0 13V42"/><path d="M-22 8 0 19 22 8M-22 14 0 25 22 14M-22 20 0 31 22 20" stroke="#5b948c"/></g>
+ <g id="end"><circle r="6" fill="#39d8b0"/><circle r="12" stroke="#39d8b0"/></g>
+</defs>
+<rect width="100%" height="100%" fill="url(#dot)" opacity=".42"/>
+<g stroke="#91bab3" stroke-width="1.25">
+ <path d="M280 59V86H97V95M280 86H463V95M219 86V95M341 86V95"/>
+ <path stroke="#39d8b0" d="M97 176V244M219 176V244M341 176V244M463 176V244M97 263V284H463V263M219 263V284M341 263V284M280 284V334"/>
+ <path stroke-dasharray="4 6" d="M482 242H523V86H477M486 79 477 86 486 93"/>
+</g>
+<use href="#end" x="280" y="58"/><use href="#end" x="280" y="333"/>
+<use href="#agent" x="97" y="135"/><use href="#agent" x="219" y="135"/><use href="#agent" x="341" y="135"/><use href="#agent" x="463" y="135"/>
+<path d="M73 221H487V235H73ZM73 249H487V263H73Z" fill="url(#bar)" stroke="#39d8b0"/>
+<rect x="136" y="220" height="47" width="288" fill="#0d1d1e"/>
+<g font-family="monospace" font-size="21" fill="#d2e7e4" text-anchor="middle">
+ <text x="280" y="26">Human direction</text><text x="280" y="377">Human review</text>
+ <text x="280" y="250" fill="#76e8d0">Policy + verification</text>
+ <text x="97" y="117">A</text><text x="219" y="117">B</text><text x="341" y="117">C</text><text x="463" y="117">D</text>
+</g></svg>
